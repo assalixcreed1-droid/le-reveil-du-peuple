@@ -1,5 +1,5 @@
 // Le Réveil du Peuple : garde une copie du jeu sur le téléphone pour jouer hors ligne.
-const CACHE='reveil-v98';
+const CACHE='reveil-v99';
 const COEUR=['./','index.html','manifest.webmanifest','icones/icone-192.png','icones/icone-512.png','icones/apple-touch-icon.png'];
 const MUSIQUE=["fanfare.mp3", "fin-niveau-2.mp3", "fin-niveau-3.mp3", "le-temps-des-cerises.mp3", "macron-explosion-techno.mp3", "menu-hardcore.mp3", "menu.mp3", "nasse-liberation.mp3", "nasse.mp3", "niveau-2.mp3", "niveau-3-defense-et-route.mp3", "niveau-3-mort-subite-et-boss.mp3", "niveau-3-route.mp3"];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(COEUR);

@@ -4591,6 +4591,11 @@ $('sndShot').onchange=e=>{SND.shot=e.target.checked;sndSave()};CFG.game.music=SN
   const upd=()=>{const f=isFs();$('fsIn').style.display=f?'none':'';$('fsOut').style.display=f?'':'none';b.setAttribute('aria-label',_t(f?'Quitter le plein écran':'Plein écran'));setTimeout(fit,60)};
   b.onclick=()=>{unlockAudio();try{const r=isFs()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
   d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+  // plein écran automatique au premier appui (le navigateur exige un geste)
+  const auto=e=>{d.removeEventListener('pointerup',auto,true);d.removeEventListener('keydown',auto,true);
+    if(isFs()||(e.target&&e.target.closest&&e.target.closest('#fs')))return;
+    try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  d.addEventListener('pointerup',auto,true);d.addEventListener('keydown',auto,true);
 })();
 $('aidBtn').onclick=()=>{AID=!AID;$('aidBtn').setAttribute('aria-pressed',AID);$('aidBtn').textContent=_t(AID?'✓ Aide acceptée : +{0} manifestant·es':'Accepter l’aide de la Commune : +{0} manifestant·es',aidN())};
 $('again').onclick=()=>{pendAid=AID?aidN():0;newRun()};
