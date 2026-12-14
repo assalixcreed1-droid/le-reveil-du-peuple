@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Le Réveil">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <link rel="icon" href="icones/icone-192.png">
+<script data-goatcounter="https://reveil-du-peuple.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head><body>
 <title>Le Réveil du Peuple</title>
@@ -1313,7 +1314,10 @@ function collect(it){sfx('pickup');
   if(monumentUp()){applyEffect(it);float(180,230,L4()?'Le quiz attend : abats le monument':'Le poème attend : abats le monument',C.paper,.75);return}
   openQuiz(it);
 }
+// statistiques (site téléphone seulement : sans le script GoatCounter, ne fait rien)
+function track(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 function wakeUp(){
+  track('partie-niveau-'+(L4()?2:1));
   if(L4()){S.musicT=5;S.ph='butte';S.bt=0;S.stI=-1;S.banner={txt:'DÉFENDS LES CANONS !',sub:'tiens 90 secondes, Paris se réveille',l:3.4};sfx('bell')}
   if(S.aidN){S.count+=S.aidN;S._pc+=S.aidN;S.banner=S.banner||{txt:'AIDE DE LA COMMUNE',sub:_t('+{0} manifestant·es',S.aidN),l:2.6};float(S.x,PY-90,_t('Aide : +{0}',S.aidN),C.bonus,1);S.aidN=0}
   S.sleep=false;menuMusic(false);sfx('wake');startGameMusic();S.wake=1;enterStage();
@@ -2057,7 +2061,7 @@ function newRun(lv){
   openQuiz(null);setRun();
 }
 function endGame(won){
-  if(S.over)return;S.over=true;S.won=won;for(const k of ['nasse','nasseOK','menu','menuH','fanfare'])if(AUD[k])AUD[k].pause();AU._nasseP=false;
+  if(S.over)return;S.over=true;S.won=won;track((won?'victoire':'defaite')+'-niveau-'+(S.level===4?2:1));for(const k of ['nasse','nasseOK','menu','menuH','fanfare'])if(AUD[k])AUD[k].pause();AU._nasseP=false;
   if(won)FAILS[S.lid]=0;else FAILS[S.lid]=(FAILS[S.lid]||0)+1;if(won)fadeToEnd();else{duck(.35);sfx('lost')}setRun();drawNow();
   const sc=Math.floor(S.score+(won?Math.max(0,600-S.t)*5:0));S.score=sc;
   if(sc>best&&!S.tele){best=sc;try{localStorage.setItem('ldf-best2',best)}catch(e){}}
